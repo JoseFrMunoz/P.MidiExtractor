@@ -2,6 +2,8 @@
 
 Programa de escritorio para Windows. Lee proyectos de FL Studio (`.flp`) **sin abrir FL** y exporta los MIDI de la parte melódica (melodías, acordes y arpegios; sin baterías) como **referencias reales para P.Midi**.
 
+Es una herramienta utilizada para el proyecto [P.Midi](https://github.com/JoseFrMunoz/P.Midi), mi plugin generador de MIDI para FL Studio.
+
 > **Estado:** fase 1 (planteamiento) y fase 2 (aspecto visual) cerradas. Prompt listo en [PROMPT.md](PROMPT.md). Aún no hay código.
 
 ## Qué hace
