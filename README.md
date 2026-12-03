@@ -4,7 +4,7 @@ Programa de escritorio para Windows. Lee proyectos de FL Studio (`.flp`) **sin a
 
 Es una herramienta utilizada para el proyecto [P.Midi](https://github.com/JoseFrMunoz/P.Midi), mi plugin generador de MIDI para FL Studio.
 
-> **Estado:** fase 1 (planteamiento) y fase 2 (aspecto visual) cerradas. Prompt listo en [PROMPT.md](PROMPT.md). Aún no hay código.
+> **Estado:** desarrollo en curso. Parte 1 (lector de `.flp` por consola) lista para probar.
 
 ## Qué hace
 
@@ -22,6 +22,22 @@ Es una herramienta utilizada para el proyecto [P.Midi](https://github.com/JoseFr
 Una ventana oscura (unos 760 × 720 px) con tres pasos desplegables: **Carpetas → Filtro → Exportar e informe**. Al abrir solo está desplegado el 1; al completar cada paso se cierra con un resumen y se abre el siguiente.
 
 Detalle completo en [PROMPT.md](PROMPT.md#5-aspecto-visual) y fuente de la maqueta en [docs/diseno/fuente](docs/diseno/fuente/Main.dc.html).
+
+## Probar la parte 1 (lector por consola)
+
+Necesitas Python 3.11 o superior.
+
+```
+pip install -r requirements.txt
+python lector_flp.py "C:\ruta\a\proyecto.flp"
+python lector_flp.py "C:\ruta\a\carpeta"
+```
+
+Con una carpeta lee todos los `.flp` de dentro (también subcarpetas). Muestra la versión de FL, BPM, PPQ, canales con su tipo y patrones con sus notas por canal. Si un archivo falla, lo apunta y sigue.
+
+Tests: `pip install -r requirements-dev.txt` y `pytest`.
+
+> PyFLP 2.2.1 no funciona tal cual en Python 3.11+. `lector_flp.py` lleva un parche pequeño que lo arregla al cargar.
 
 ## Referencia
 
