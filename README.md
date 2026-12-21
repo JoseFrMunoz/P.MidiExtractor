@@ -4,7 +4,7 @@ Programa de escritorio para Windows. Lee proyectos de FL Studio (`.flp`) **sin a
 
 Es una herramienta utilizada para el proyecto [P.Midi](https://github.com/JoseFrMunoz/P.Midi), mi plugin generador de MIDI para FL Studio.
 
-> **Estado:** partes 1 a 6 hechas. Falta probarlo con proyectos reales usando el `.exe`.
+> **Estado:** terminado. Probado por P.P. con sus proyectos reales de FL Studio 20.
 
 ## Qué hace
 
@@ -83,4 +83,4 @@ Diagnóstico del `.exe` sin ventana: `P.MidiExtractor.exe --prueba ORIGEN DESTIN
 2. ✅ Aspecto visual (maqueta)
 3. ✅ Prompt para Claude Code
 4. ✅ Desarrollo: lector, exportación, escala, lotes, interfaz y `.exe`
-5. ⬜ Prueba con proyectos reales y ajustes de lo marcado como **[REVISAR]**
+5. ✅ Prueba con proyectos reales
