@@ -1,0 +1,53 @@
+name: Compilar .exe para Windows
+
+on:
+  push:
+    branches: ["main", "claude/**"]
+  workflow_dispatch:
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q
+
+      - name: Crear el .exe
+        run: pyinstaller --noconfirm --clean P.MidiExtractor.spec
+
+      - name: Probar el .exe con proyectos sintéticos
+        shell: pwsh
+        run: |
+          python herramientas/proyectos_prueba.py prueba_origen
+          $p = Start-Process -FilePath "dist\P.MidiExtractor.exe" `
+               -ArgumentList '--prueba', 'prueba_origen', 'prueba_destino' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "El .exe ha fallado (código $($p.ExitCode))" }
+          Get-Content prueba_destino\informe_*.txt
+          if (-not (Test-Path "prueba_destino\Noche fria - 140 BPM - Do menor\Pluck 1.mid")) { throw "No se creó el MIDI esperado" }
+
+      - name: Preparar descarga
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force entrega | Out-Null
+          Copy-Item dist\P.MidiExtractor.exe entrega\
+          Copy-Item config.json entrega\
+          Copy-Item LEEME.txt entrega\
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P.MidiExtractor-windows
+          path: entrega/
+          retention-days: 30

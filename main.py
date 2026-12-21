@@ -12,7 +12,19 @@ from interfaz import recursos as R
 from interfaz.ventana import VentanaPrincipal, centrar
 
 
+def prueba_sin_ventana(origen: str, destino: str) -> int:
+    """Diagnóstico: procesa todo ORIGEN sin abrir la ventana y deja el informe en DESTINO.
+
+    Uso: P.MidiExtractor.exe --prueba ORIGEN DESTINO
+    """
+    import lote
+    informe = lote.procesar_lote(origen, destino, lote.Filtro(ultimos=1_000_000, solo_nuevos=False))
+    return 0 if informe.archivo and informe.archivo.exists() else 1
+
+
 def main() -> int:
+    if len(sys.argv) == 4 and sys.argv[1] == "--prueba":
+        return prueba_sin_ventana(sys.argv[2], sys.argv[3])
     if sys.platform == "win32":
         # Para que Windows use nuestro icono en la barra de tareas.
         try:

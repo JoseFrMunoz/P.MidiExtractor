@@ -1,0 +1,31 @@
+P.MidiExtractor
+===============
+
+Saca los MIDI melódicos (melodías, acordes, arpegios) de tus proyectos de
+FL Studio (.flp) sin abrir FL. Las baterías se quedan fuera.
+
+CÓMO SE USA
+1. Abre P.MidiExtractor.exe.
+2. Paso 1: elige la carpeta de proyectos de FL y la carpeta de destino.
+3. Paso 2: elige "Últimos N proyectos" (50, 100 o el número que quieras) o
+   un rango de fechas. "Solo proyectos nuevos" se salta los ya escaneados.
+4. Paso 3: pulsa "Escanear y exportar".
+
+QUÉ CREA EN EL DESTINO
+- Una carpeta por proyecto:  NombreProyecto - 140 BPM - Do menor
+  Dentro, un MIDI por canal y patrón:  Pluck 1.mid, Pluck 2.mid...
+- escaneados.json: los proyectos ya escaneados (no lo borres si usas
+  "Solo proyectos nuevos").
+- informe_AAAA-MM-DD_HH-MM.txt: el informe de cada escaneo.
+
+CONFIGURACIÓN (config.json, junto al .exe)
+- palabras_bateria: si el nombre del canal lleva una de estas, se descarta.
+- palabras_melodia: si lleva una de estas, se exporta aunque sea un sample.
+- minimo_notas: los patrones con menos notas se saltan (3 por defecto).
+Si borras config.json, se vuelve a crear con los valores por defecto.
+
+NOTAS
+- Windows puede avisar de que el programa no está firmado ("Windows protegió
+  su PC"). Pulsa "Más información" y "Ejecutar de todas formas".
+- La primera vez tarda unos segundos en abrir (se descomprime solo).
+- Fuentes incluidas: Inter y JetBrains Mono (licencia SIL OFL 1.1).
