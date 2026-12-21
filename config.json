@@ -1,0 +1,11 @@
+{
+  "palabras_bateria": [
+    "kick", "808", "snare", "clap", "hat", "hihat", "hi-hat", "hh", "open hat",
+    "perc", "rim", "crash", "ride", "tom", "shaker", "snap", "cymbal"
+  ],
+  "palabras_melodia": [
+    "sinte", "synth", "pluck", "piano", "keys", "pad", "lead", "bell", "rhodes",
+    "guitarra", "guitar", "arp", "chord", "acorde", "strings", "flute", "vox", "choir"
+  ],
+  "minimo_notas": 3
+}
