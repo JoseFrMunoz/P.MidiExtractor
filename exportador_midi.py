@@ -5,8 +5,7 @@ Parte 2 de P.MidiExtractor.
 Uso por consola:
     python exportador_midi.py proyecto.flp carpeta_destino
 
-Crea ``carpeta_destino/NombreProyecto/`` con los MIDI. El nombre de carpeta
-con BPM y escala llega en la parte 3.
+Crea ``carpeta_destino/NombreProyecto - 140 BPM - Do menor/`` con los MIDI.
 """
 
 from __future__ import annotations
@@ -20,6 +19,7 @@ import mido
 
 import clasificador
 import configuracion
+import escala as S
 import lector_flp as L
 
 CARACTERES_PROHIBIDOS = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
@@ -47,6 +47,9 @@ class ResultadoExportacion:
     descartados: list[CanalDescartado] = field(default_factory=list)
     vacios: int = 0          # patrones de un canal con menos notas del mínimo
     duplicados: int = 0      # patrones repetidos dentro del mismo canal
+    escala: S.Escala | None = None
+    escala_detectada: bool = False   # True si no venía en el nombre
+    nombre_carpeta: str = ""
 
 
 # --- Utilidades --------------------------------------------------------------
@@ -158,7 +161,25 @@ def preparar(proyecto: L.Proyecto, config: configuracion.Configuracion) -> Resul
                 patron=patron.nombre,
                 notas=sorted(notas, key=lambda n: (n.posicion, n.tono)),
             ))
+
+    poner_escala_y_carpeta(resultado)
     return resultado
+
+
+def poner_escala_y_carpeta(resultado: ResultadoExportacion) -> None:
+    """Escala del nombre o, si no viene, detectada con las notas exportadas."""
+    proyecto = resultado.proyecto
+    nombre = limpiar_nombre(proyecto.nombre)
+    encontrada = S.escala_en_nombre(nombre)
+    if encontrada:
+        resultado.escala, nombre = encontrada
+        resultado.escala_detectada = False
+    else:
+        notas = [(n.tono, duracion_nota(n, proyecto.ppq)) for m in resultado.midis for n in m.notas]
+        resultado.escala = S.detectar(notas)
+        resultado.escala_detectada = resultado.escala is not None
+    resultado.nombre_carpeta = limpiar_nombre(
+        S.nombre_carpeta(nombre or "Proyecto", proyecto.bpm, resultado.escala))
 
 
 def escribir(resultado: ResultadoExportacion, carpeta: Path) -> None:
@@ -176,7 +197,7 @@ def exportar_proyecto(ruta_flp: str | Path, destino: str | Path,
     resultado = preparar(proyecto, config)
     if not resultado.midis:
         return resultado, None
-    carpeta = Path(destino) / (limpiar_nombre(proyecto.nombre) or "Proyecto")
+    carpeta = Path(destino) / resultado.nombre_carpeta
     escribir(resultado, carpeta)
     return resultado, carpeta
 
@@ -188,6 +209,9 @@ def resumen(resultado: ResultadoExportacion, carpeta: Path | None) -> str:
     lineas = [f"Proyecto: {p.ruta.name}  ({p.bpm:g} BPM · PPQ {p.ppq})" if p.bpm else f"Proyecto: {p.ruta.name}"]
     if carpeta:
         lineas.append(f"  Carpeta: {carpeta}")
+        if resultado.escala:
+            origen = "detectada por las notas" if resultado.escala_detectada else "del nombre"
+            lineas.append(f"  Escala: {resultado.escala} ({origen})")
     else:
         lineas.append("  ✕ Sin canales melódicos válidos: no se crea carpeta.")
     lineas.append(f"  MIDI exportados ({len(resultado.midis)}):")

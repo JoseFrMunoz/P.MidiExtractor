@@ -48,7 +48,8 @@ def test_exportacion_completa(tmp_path, config):
     )
     resultado, carpeta = E.exportar_proyecto(ruta, tmp_path / "salida", config)
 
-    assert carpeta == tmp_path / "salida" / "Tema"
+    assert carpeta == tmp_path / "salida" / f"Tema - 128 BPM - {resultado.escala}"
+    assert resultado.escala_detectada
     assert [m.archivo for m in resultado.midis] == ["Pluck 1.mid", "Pluck 2.mid", "Pad 1.mid"]
     assert sorted(p.name for p in carpeta.iterdir()) == ["Pad 1.mid", "Pluck 1.mid", "Pluck 2.mid"]
     assert [d.nombre for d in resultado.descartados] == ["Kick"]
@@ -115,3 +116,20 @@ def test_huella_ignora_velocidad_y_orden():
     b = [L.Nota(62, 10, 10, 20), L.Nota(60, 0, 10, 50)]
     assert E.huella(a) == E.huella(b)
     assert E.huella(a) != E.huella([L.Nota(60, 0, 11, 100), L.Nota(62, 10, 10, 100)])
+
+
+def test_escala_del_nombre_y_carpeta(tmp_path, config):
+    ruta = crear_flp(tmp_path / "Noche fria Cm.flp", bpm=139.6,
+                     canales=[(TIPO_NATIVO, "Pluck", "Sytrus")], patrones=[("P", notas(0, base=62))])
+    resultado, carpeta = E.exportar_proyecto(ruta, tmp_path / "salida", config)
+    assert carpeta.name == "Noche fria - 140 BPM - Do menor"
+    assert not resultado.escala_detectada
+
+
+def test_escala_detectada(tmp_path, config):
+    la_menor = [(0, t, i * 96, 96 if t != 57 else 400, 100) for i, t in enumerate([57, 59, 60, 62, 64, 65, 67, 57, 64])]
+    ruta = crear_flp(tmp_path / "Beat 23.flp", bpm=150,
+                     canales=[(TIPO_NATIVO, "Sinte", "Serum")], patrones=[("P", la_menor)])
+    resultado, carpeta = E.exportar_proyecto(ruta, tmp_path / "salida", config)
+    assert carpeta.name == "Beat 23 - 150 BPM - La menor"
+    assert resultado.escala_detectada
