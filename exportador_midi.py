@@ -61,11 +61,11 @@ def limpiar_nombre(nombre: str) -> str:
 def velocidad_midi(velocidad_fl: int) -> int:
     """FL guarda la velocidad de 0 a 128 (100 por defecto); MIDI va de 0 a 127.
 
-    [REVISAR] Escala lineal 0-128 → 0-127 y mínimo 1, porque en MIDI una nota
-    con velocidad 0 equivale a soltar la nota. Compara con un MIDI exportado
-    desde FL: si FL deja el 100 como 100 y no como 99, se cambia.
+    Copia directa (decisión de P.P.): el valor pasa tal cual y solo el 128
+    se recorta a 127. Mínimo 1, porque en MIDI una nota con velocidad 0
+    equivale a soltar la nota.
     """
-    return max(1, min(127, round(velocidad_fl * 127 / 128)))
+    return max(1, min(127, velocidad_fl))
 
 
 def duracion_nota(nota: L.Nota, ppq: int) -> int:

@@ -100,7 +100,7 @@ def test_notas_de_step_sequencer():
     assert E.duracion_nota(nota, 96) == 24
 
 
-@pytest.mark.parametrize("fl,midi", [(0, 1), (1, 1), (64, 64), (100, 99), (128, 127)])
+@pytest.mark.parametrize("fl,midi", [(0, 1), (1, 1), (64, 64), (100, 100), (127, 127), (128, 127)])
 def test_velocidad(fl, midi):
     assert E.velocidad_midi(fl) == midi
 
