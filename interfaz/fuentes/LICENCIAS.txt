@@ -1,0 +1,10 @@
+Fuentes incluidas con P.MidiExtractor
+
+- Inter (Rasmus Andersson) — SIL Open Font License 1.1
+  https://github.com/rsms/inter
+- JetBrains Mono (JetBrains) — SIL Open Font License 1.1
+  https://github.com/JetBrains/JetBrainsMono
+
+Archivos .ttf tomados de los paquetes @expo-google-fonts/inter y
+@expo-google-fonts/jetbrains-mono (versión 0.2.3), que reparten las
+fuentes de Google Fonts. La licencia OFL permite incluirlas con el programa.

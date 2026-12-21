@@ -1,0 +1,127 @@
+/* P.MidiExtractor: tema oscuro, colores fríos (sección 5.3 del prompt). */
+
+* {
+    font-family: "{TEXTO}";
+    font-size: 13px;
+    color: #e6e9ee;
+}
+
+#ventana { background: #14171c; border: 1px solid #262b34; }
+
+/* Barra de título */
+#barraTitulo { background: #0f1216; border-bottom: 1px solid #232831; }
+#tituloApp { font-weight: 600; }
+#version { color: #8a94a2; font-size: 12px; }
+#botonVentana, #botonCerrar {
+    background: transparent; border: 0; color: #8a94a2; font-size: 14px;
+    min-width: 46px; max-width: 46px; min-height: 40px; max-height: 40px;
+}
+#botonVentana:hover { background: #1c2129; color: #e6e9ee; }
+#botonCerrar:hover { background: #7a3434; color: #f3e9e9; }
+
+/* Contenido */
+QScrollArea, #contenido { background: transparent; border: 0; }
+
+QScrollBar:vertical { background: transparent; width: 10px; margin: 2px; }
+QScrollBar::handle:vertical { background: #2c323c; border-radius: 3px; min-height: 30px; }
+QScrollBar::handle:vertical:hover { background: #3a414d; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+
+/* Tarjetas de los pasos */
+#tarjeta { background: #1a1e25; border: 1px solid #262b34; border-radius: 8px; }
+#cabecera { background: transparent; border-radius: 8px; }
+#cabecera:hover { background: #1d222a; }
+#insignia {
+    min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px;
+    border-radius: 12px; background: #232933; color: #c4cad3; border: 1px solid #333a46;
+    font-size: 12px; font-weight: 700;
+}
+#insignia[hecho="true"] { background: #7fa7c9; color: #0e1620; border: 1px solid #7fa7c9; }
+#tituloPaso { font-size: 14px; font-weight: 600; background: transparent; }
+#resumen { color: #98a2b0; font-size: 12px; background: transparent; }
+
+#etiqueta { color: #c4cad3; }
+#aviso { color: #e3a87a; font-size: 12px; }
+
+/* Campos */
+QLineEdit {
+    min-height: 34px; max-height: 34px; padding: 0 10px;
+    background: #11141a; border: 1px solid #2c323c; border-radius: 6px;
+    color: #e6e9ee; selection-background-color: #2a3a4a;
+}
+QLineEdit:focus { border: 1px solid #4f6a82; }
+QLineEdit[error="true"] { border: 1px solid #e3a87a; }
+QLineEdit#ruta {
+    min-height: 36px; max-height: 36px; padding: 0 12px;
+    font-family: "{MONO}"; font-size: 12px;
+}
+
+/* Botones */
+#botonSecundario {
+    min-height: 34px; max-height: 34px; padding: 0 14px;
+    background: #232933; border: 1px solid #333a46; border-radius: 6px;
+}
+#botonSecundario:hover { background: #2a313c; }
+#botonSecundario:pressed { background: #1f252e; }
+
+#segmento { background: #11141a; border: 1px solid #2c323c; border-radius: 6px; }
+#opcionSegmento {
+    min-height: 30px; max-height: 30px; padding: 0 14px; border: 0; border-radius: 4px;
+    font-size: 12px; font-weight: 500; background: transparent; color: #98a2b0;
+}
+#opcionSegmento:hover { color: #c4cad3; }
+#opcionSegmento:checked { background: #2a3a4a; color: #dbe8f3; }
+
+#chip {
+    min-height: 28px; max-height: 28px; padding: 0 12px; border-radius: 15px; font-size: 12px;
+    background: transparent; border: 1px solid #333a46; color: #c4cad3;
+}
+#chip:hover { border: 1px solid #45505f; }
+#chip:checked { background: #2a3a4a; border: 1px solid #3d5266; color: #dbe8f3; }
+
+QCheckBox { color: #c4cad3; spacing: 10px; background: transparent; }
+QCheckBox::indicator {
+    width: 14px; height: 14px; border-radius: 3px;
+    border: 1px solid #333a46; background: #11141a;
+}
+QCheckBox::indicator:hover { border: 1px solid #4f6a82; }
+QCheckBox::indicator:checked { background: #7fa7c9; border: 1px solid #7fa7c9; image: url("{CHECK}"); }
+
+#botonPrincipal {
+    min-height: 48px; max-height: 48px; background: #7fa7c9; border: 0; border-radius: 8px;
+    color: #0e1620; font-size: 15px; font-weight: 700;
+}
+#botonPrincipal:hover { background: #8cb2d2; }
+#botonPrincipal:pressed { background: #7298ba; }
+#botonPrincipal:disabled { background: #2a323d; color: #6f7886; }
+#botonPrincipal[cancelar="true"] { background: #232933; border: 1px solid #333a46; color: #e6e9ee; }
+#botonPrincipal[cancelar="true"]:hover { background: #2a313c; }
+
+/* Progreso */
+#textoProgreso { color: #c4cad3; }
+#porcentaje { color: #98a2b0; }
+QProgressBar {
+    min-height: 8px; max-height: 8px; background: #232933; border: 0; border-radius: 4px;
+}
+QProgressBar::chunk { background: #7fa7c9; border-radius: 4px; }
+
+/* Informe */
+#cifra { background: #11141a; border-radius: 6px; }
+#numero { font-size: 20px; font-weight: 600; background: transparent; }
+#numero[aviso="true"] { color: #e3a87a; }
+#pieCifra { color: #98a2b0; font-size: 12px; background: transparent; }
+
+#lista { background: #11141a; border: 1px solid #232831; border-radius: 6px; }
+#lista QLabel { font-family: "{MONO}"; font-size: 12px; background: transparent; }
+#lista QLabel#ok { color: #8fc4a0; }
+#lista QLabel#mal { color: #e3a87a; }
+#lista QLabel#gris { color: #98a2b0; }
+#pieLista { border-top: 1px solid #232831; background: transparent; }
+#pieLista QLabel { font-family: "{MONO}"; color: #98a2b0; }
+#pieLista QLabel#enlace { font-family: "{TEXTO}"; font-size: 13px; }
+
+QToolTip {
+    background: #1a1e25; color: #e6e9ee; border: 1px solid #333a46; padding: 4px 6px;
+    font-family: "{MONO}"; font-size: 12px;
+}

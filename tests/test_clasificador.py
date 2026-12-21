@@ -54,3 +54,24 @@ def test_listas_configurables(tmp_path):
     assert cfg.minimo_notas == 5
     assert C.clasificar(canal("Blip", L.TIPO_PLUGIN, "Serum"), cfg).melodico is False
     assert C.clasificar(canal("Kick", L.TIPO_PLUGIN, "Serum"), cfg).melodico is True
+
+
+def test_config_por_defecto_si_falta(tmp_path):
+    ruta = tmp_path / "config.json"
+    cfg = configuracion.cargar(ruta)
+    assert cfg.minimo_notas == 3 and "kick" in cfg.palabras_bateria
+    assert ruta.exists()  # se crea para poder editarla
+
+
+def test_config_rota(tmp_path):
+    ruta = tmp_path / "config.json"
+    ruta.write_text("{ esto no es json", encoding="utf-8")
+    with pytest.raises(configuracion.ErrorConfiguracion):
+        configuracion.cargar(ruta)
+
+
+def test_config_json_coincide_con_defecto():
+    import json
+    from pathlib import Path
+    datos = json.loads((Path(configuracion.__file__).parent / "config.json").read_text(encoding="utf-8"))
+    assert datos == configuracion.POR_DEFECTO
